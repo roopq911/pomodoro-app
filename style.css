@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --work-color: #e74c3c;
+    --short-break-color: #3498db;
+    --long-break-color: #9b59b6;
+    --bg-light: #f5f5f5;
+    --bg-dark: #1e1e1e;
+    --card-light: #ffffff;
+    --card-dark: #2d2d2d;
+    --text-light: #333333;
+    --text-dark: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-light);
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.dark-theme {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.work-mode {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+body.short-mode {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+body.long-mode {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.app-card {
+    background: var(--card-light);
+    border-radius: 30px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme .app-card {
+    background: var(--card-dark);
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: inherit;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(0, 0, 0, 0.1);
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.mode-btn.active {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.timer-display {
+    font-size: 6rem;
+    font-weight: 700;
+    margin: 30px 0;
+    letter-spacing: 5px;
+    color: inherit;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    width: 100%;
+    transition: width 1s linear;
+    border-radius: 10px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.control-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: inherit;
+}
+
+.start-btn {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.pause-btn {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.reset-btn {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.control-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.session-info {
+    margin-top: 30px;
+}
+
+.session-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.session-dots {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.dot.completed {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .app-card {
+        padding: 40px 30px;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .timer-display {
+        font-size: 4rem;
+    }
+
+    .mode-buttons {
+        flex-direction: column;
+    }
+
+    .control-buttons {
+        flex-direction: column;
+    }
+
+    .control-btn {
+        width: 100%;
+    }
+}
+
+/* Animation */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.timer-display.pulse {
+    animation: pulse 1s infinite;
+}
